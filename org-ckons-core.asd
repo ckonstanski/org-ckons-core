@@ -17,9 +17,10 @@
        :depends-on ,(eval depends-on)
        :components ,components))
 
-(defparameter *asdf-packages* '(net-telent-date cl-ppcre uffi cl-log cl-smtp))
+(defparameter *quicklisp-packages* '(net-telent-date cl-ppcre uffi cl-log cl-smtp))
+(defparameter *all-packages* *quicklisp-packages*)
 
-(loop for pkg in *asdf-packages* do
+(loop for pkg in *quicklisp-packages* do
      (ql:quickload (symbol-name pkg)))
 
 (do-defsystem :name "org-ckons-core"
@@ -28,6 +29,6 @@
               :author "Carlos Konstanski <me@ckons.org>"
               :description "org-ckons-core"
               :long-description "org-ckons-core is a library which provides a junk-drawer of stuff. TODO: define its functions better and split into appropriate libraries."
-              :depends-on *asdf-packages*
+              :depends-on *all-packages*
               :components ((:module src
                             :components ((:file "core")))))
