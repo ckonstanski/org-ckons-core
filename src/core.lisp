@@ -4,7 +4,7 @@
 (defpackage :org-ckons-core
   (:use :cl :cl-log))
 
-(in-package #:org-ckons-core)
+(in-package :org-ckons-core)
 
 (require :sb-introspect)
 
@@ -47,10 +47,6 @@ the dribble file."
 string representation of\)."
   (with-input-from-string (stream my-string)
     (read stream)))
-
-(defmacro add-to-list (output-list &rest value-to-add)
-  "Wraps the SETF...APPEND idiom in a smaller package."
-  `(setf ,output-list (append ,output-list ,@value-to-add)))
 
 (defun parse-symbol (my-symbol)
   (let ((symbol-parts (ppcre:split "::" (symbol-name my-symbol))))
@@ -95,7 +91,11 @@ SBCL."
   (mapcar 'sb-mop:slot-definition-name (sb-mop:class-slots (class-of instance))))
 
 (defun null-or-empty-p (sequence)
-  (or (null sequence) (equal (length sequence) 0)))
+  (handler-case
+      (equal (length sequence) 0)
+    (error (e)
+      (declare (ignore e))
+      t)))
 
 (defun xml-escape (mystring)
   (setf mystring (ppcre:regex-replace-all "<" mystring "&lt;"))
@@ -202,3 +202,6 @@ list of `cl-smtp:attachment' objects if non-nil."
                        ,@(when html-message `(:html-message ,html-message))
                        ,@(when authentication `(:authentication ,authentication))
                        ,@(when attachments `(:attachments ,attachments))))
+
+(defun parse-slot (slot)
+  (first (last (ppcre:split "::" (symbol-name slot)))))
