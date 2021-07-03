@@ -195,7 +195,7 @@ list of `cl-smtp:attachment' objects if non-nil."
   `(cl-smtp:send-email ,mail-server
                        ,from
                        ,(if *sendmail-debug* *sendmail-debug* to)
-                       ,(if *sendmail-debug* (format nil "DEBUG ~a" subject) subject)
+                       ,subject
                        ,message
                        ,@(when display-name `(:display-name ,display-name))
                        ,@(when reply-to `(:reply-to ,reply-to))
