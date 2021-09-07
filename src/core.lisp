@@ -192,11 +192,11 @@ list of `cl-smtp:attachment' objects if non-nil."
                        ,to
                        ,subject
                        ,message
-                       ,@(when ssl `(:ssl ,ssl))
                        ,@(when display-name `(:display-name ,display-name))
                        ,@(when reply-to `(:reply-to ,reply-to))
                        ,@(when html-message `(:html-message ,html-message))
                        ,@(when authentication `(:authentication ,authentication))
+                       ,@(when ssl `(:ssl ,ssl))
                        ,@(when attachments `(:attachments ,attachments))))
 
 (defun parse-slot (slot)
