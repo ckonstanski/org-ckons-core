@@ -178,11 +178,11 @@ make it the specified length."
 (defun shell-wrapper (command)
   "Calls a shell command and returns the output as a list, where each
 atom of the list is a string that contains one line of the output."
-  (let ((output (make-array '(0) :element-type 'character :fill-pointer 0 :adjustable t)))
+  (let ((output (make-array '(0) :element-type 'character :fill-pointer 0 :adjustable t))
+        return-code)
     (with-output-to-string (stream output)
-      (uffi:run-shell-command command :output stream))
-    (loop for line in (ppcre:split #\Newline output)
-       collect line)))
+      (setf return-code (uffi:run-shell-command command :output stream)))
+    (values (ppcre:split #\Newline output) return-code)))
 
 (defmacro sendmail (mail-server from to subject message &key display-name reply-to html-message authentication ssl attachments)
   "Wrapper around `cl-smtp:send-email'. `attachments' needs to be a
